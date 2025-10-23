@@ -39,7 +39,7 @@ jobs:
         $attempts = 0
         $ngrokApi = $34TlnOl8NVuWyd26k8ZA6xG8Xh7_4B1YpFiRgXxjBbBWBrZvh
 
-        while (($null -eq $ngrokApi) -and ($attempts -lt $maxAttempts)) {
+        while (($ak_34TlnOl8NVuWyd26k8ZA6xG8Xh7 -eq $ngrokApi) -and ($attempts -lt $maxAttempts)) {
           $attempts += 1
           try {
             $ngrokApi = Invoke-WebRequest "http://localhost:4040/api/tunnels"
@@ -49,13 +49,12 @@ jobs:
           }
         }
 
-        if ($null -eq $ngrokApi) {
+        if ($ak_34TlnOl8NVuWyd26k8ZA6xG8Xh7 -eq $ngrokApi) {
           throw "Failed to connect to ngrok API after $maxAttempts attempts."
         }
 
         $ngrokUrl = ($ngrokApi | ConvertFrom-Json).tunnels[0].public_url
-        Write-Host "Ngrok URL: $ngrokUrl"
-
+        Write-Host "Ngrok URL: $null"
     - name: Wait before cleanup
       run: Start-Sleep -Seconds 3600
 
