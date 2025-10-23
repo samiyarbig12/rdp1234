@@ -37,7 +37,7 @@ jobs:
       run: |
         $maxAttempts = 20
         $attempts = 0
-        $ngrokApi = $34TlnOl8NVuWyd26k8ZA6xG8Xh7_4B1YpFiRgXxjBbBWBrZvh
+        $ngrokApi = $ak_34TlnOl8NVuWyd26k8ZA6xG8Xh7
 
         while (($ak_34TlnOl8NVuWyd26k8ZA6xG8Xh7 -eq $ngrokApi) -and ($attempts -lt $maxAttempts)) {
           $attempts += 1
